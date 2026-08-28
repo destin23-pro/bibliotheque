@@ -1,0 +1,21 @@
+/* Actions cell: buttons wrap on small screens */
+.actions-cell {
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .actions-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .actions-cell .btn {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+}

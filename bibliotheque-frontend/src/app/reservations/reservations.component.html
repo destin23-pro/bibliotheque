@@ -1,0 +1,60 @@
+<h2>Gestion des réservations</h2>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- FORMULAIRE DE CRÉATION                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<app-reservation-create
+  [books]="books"
+  [users]="users"
+  [loadingBooks]="loadingBooks"
+  [loadingUsers]="loadingUsers"
+  (created)="onCreateSuccess()">
+</app-reservation-create>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- FILTRE PAR STATUT                                          -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="row mb-3">
+  <div class="col-md-4">
+    <label class="form-label fw-bold">Filtrer par statut</label>
+    <select class="form-select" (change)="onStatutFilter($any($event.target).value)">
+      <option value="">Tous</option>
+      <option value="EN_ATTENTE">EN_ATTENTE</option>
+      <option value="DISPONIBLE">DISPONIBLE</option>
+      <option value="ANNULEE">ANNULEE</option>
+      <option value="EXPIREE">EXPIREE</option>
+      <option value="HONOREE">HONOREE</option>
+    </select>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ÉTAT 1 : CHARGEMENT — spinner visible, jamais un écran figé -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div *ngIf="loading" class="text-center my-5">
+  <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+  <p class="mt-3 text-muted">Chargement des réservations en cours...</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ÉTAT 4 : ERREUR — message compréhensible + bouton réessayer -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div *ngIf="errorMessage && !loading" class="alert alert-danger d-flex align-items-center my-3" role="alert">
+  <span class="me-2">⚠️</span>
+  <div class="flex-grow-1">{{ errorMessage }}</div>
+  <button class="btn btn-outline-danger btn-sm ms-3" (click)="loadReservations()">
+    Réessayer
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ÉTAT 2 : DONNÉES — tableau rempli                           -->
+<!-- ÉTAT 3 : LISTE VIDE — message explicite « Aucune réservation » -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<app-reservation-list
+  *ngIf="!loading && !errorMessage"
+  [reservations]="reservations"
+  (annulerSuccess)="onAnnulerSuccess()">
+</app-reservation-list>

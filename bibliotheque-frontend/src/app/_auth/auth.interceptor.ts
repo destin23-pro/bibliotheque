@@ -19,18 +19,20 @@ export class AuthInterceptor implements HttpInterceptor {
 
     const token = this.userAuthService.getToken();
 
-    req = this.addToken(req, token);
+    // N'ajouter le token que s'il existe et n'est pas null
+    if (token && token !== 'null' && token !== '') {
+      req = this.addToken(req, token);
+    }
 
     return next.handle(req).pipe(
         catchError(
             (err:HttpErrorResponse) => {
-                console.log(err.status);
                 if(err.status === 401) {
                     this.router.navigate(['/login']);
                 } else if(err.status === 403) {
                     this.router.navigate(['/forbidden']);
                 }
-                return throwError("Some thing is wrong");
+                return throwError(() => new Error("Some thing is wrong"));
             }
         )
     );

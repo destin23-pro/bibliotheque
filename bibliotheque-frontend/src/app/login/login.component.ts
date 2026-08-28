@@ -27,11 +27,11 @@ export class LoginComponent implements OnInit {
         this.userAuthSerivce.setUserId(response.user.userId);
         this.userAuthSerivce.setName(response.user.name);
 
-        const role = response.user.role[0].roleName;
-        if(role === 'Admin') {
+        const roleName = response.user.role[0].roleName.toLowerCase();
+        if(roleName === 'admin') {
           this.router.navigate(['/books']);
         } else {
-          this.router.navigate(['/borrow-book']) //update later
+          this.router.navigate(['/borrow-book']);
         }
       },
       (error)=>{

@@ -1,0 +1,58 @@
+<div class="card mb-4">
+  <div class="card-header">
+    <h5>Créer une réservation</h5>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      <!-- Dropdown Livres -->
+      <div class="col-md-5">
+        <label class="form-label">Livre</label>
+        <select class="form-select" name="selectedBookId" [(ngModel)]="selectedBookId"
+          [disabled]="loadingBooks || submitting">
+          <option [ngValue]="null" disabled>
+            {{ loadingBooks ? 'Chargement des livres...' : '-- Sélectionner un livre --' }}
+          </option>
+          <option *ngFor="let book of books" [ngValue]="book.bookId">
+            {{ book.bookName }} — {{ book.bookAuthor }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Dropdown Adhérents -->
+      <div class="col-md-5">
+        <label class="form-label">Adhérent</label>
+        <select class="form-select" name="selectedUserId" [(ngModel)]="selectedUserId"
+          [disabled]="loadingUsers || submitting">
+          <option [ngValue]="null" disabled>
+            {{ loadingUsers ? 'Chargement des adhérents...' : '-- Sélectionner un adhérent --' }}
+          </option>
+          <option *ngFor="let user of users" [ngValue]="user.userId">
+            {{ user.name }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Bouton Réserver -->
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100"
+          [disabled]="!isFormValid || submitting"
+          (click)="submit()">
+          <span *ngIf="submitting" class="spinner-border spinner-border-sm me-1" role="status"></span>
+          {{ submitting ? 'Création...' : 'Réserver' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Message de succès -->
+    <div *ngIf="successMessage" class="alert alert-success mt-3 mb-0 d-flex align-items-center">
+      <span class="me-2">✅</span>
+      {{ successMessage }}
+    </div>
+
+    <!-- Message d'erreur (409, 400, 404, etc.) — message EXACT du serveur -->
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3 mb-0 d-flex align-items-center">
+      <span class="me-2">❌</span>
+      <div>{{ errorMessage }}</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ÉTAT 3 : LISTE VIDE — message explicite, pas de tableau    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div *ngIf="reservations.length === 0" class="alert alert-info d-flex align-items-center">
+  <span class="me-2">ℹ️</span>
+  Aucune réservation.
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ÉTAT 4 : ERREUR ANNULATION — message serveur (409)         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center my-2">
+  <span class="me-2">❌</span>
+  <div class="flex-grow-1">{{ errorMessage }}</div>
+  <button class="btn-close" (click)="errorMessage = ''" aria-label="Fermer"></button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ÉTAT 2 : DONNÉES — tableau avec badges couleur par statut   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<table *ngIf="reservations.length > 0" class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Livre</th>
+      <th>Adhérent</th>
+      <th>Statut</th>
+      <th>Date de réservation</th>
+      <th>Date d'expiration</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let r of reservations">
+      <td>{{ r.livreNom }}</td>
+      <td>{{ r.adherentNom }}</td>
+      <td>
+        <span class="badge"
+          [ngClass]="{
+            'bg-warning text-dark': r.statut === 'EN_ATTENTE',
+            'bg-success': r.statut === 'DISPONIBLE',
+            'bg-secondary': r.statut === 'ANNULEE',
+            'bg-danger': r.statut === 'EXPIREE',
+            'bg-info text-dark': r.statut === 'HONOREE'
+          }">
+          {{ r.statut }}
+        </span>
+      </td>
+      <td>{{ r.dateReservation | date:'dd/MM/yyyy HH:mm' }}</td>
+      <td>{{ r.dateExpiration | date:'dd/MM/yyyy HH:mm' }}</td>
+      <td>
+        <button *ngIf="canAnnuler(r.statut)"
+          (click)="annuler(r.id)"
+          [disabled]="cancellingId === r.id"
+          class="btn btn-danger btn-sm">
+          <span *ngIf="cancellingId === r.id" class="spinner-border spinner-border-sm me-1" role="status"></span>
+          {{ cancellingId === r.id ? 'Annulation...' : 'Annuler' }}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
